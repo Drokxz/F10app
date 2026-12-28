@@ -238,8 +238,8 @@
                     <p class="text-slate-300 text-sm mt-1">
                         Bouwjaar: <span id="display-year" class="font-medium text-white">2012</span> •
                         1ste inschrijving: <span id="display-first-reg" class="font-medium text-white">10-04-2012</span> •
-                        Kleur: <span id="display-color" class="font-medium text-white">Spacegrau (A52)</span> •
-                        VIN: <span id="display-vin" class="font-mono text-white">DP49576</span>
+                        Kleur: <span id="display-color" class="font-medium text-white">Spacegrau (A52)</span><span id="display-vin-wrap" class="hidden"> •
+                        VIN: <span id="display-vin" class="font-mono text-white"></span></span>
                     </p>
                 </div>
 
@@ -287,7 +287,7 @@
                         </div>
                         <div class="text-left min-w-0">
                             <p class="text-sm sm:text-base font-bold text-white leading-tight">Voertuigmenu</p>
-                            <p class="text-xs text-slate-400 group-hover:text-blue-100 truncate mt-0.5 transition">Planning, N53 Check, Verbruik, Banden, OBD, Mods, Foto's & Optielijst</p>
+                            <p class="text-xs text-slate-400 group-hover:text-blue-100 truncate mt-0.5 transition">Planning, N53 Check, OBD, Spiekbrief, Mod List & Optielijst</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
@@ -449,7 +449,7 @@
                     </button>
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-white leading-tight">Voertuigmenu</h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Alle modules, techniek, kosten & media van jouw BMW F10 530i</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Alle modules, techniek, upgrades & opties van jouw BMW F10 530i</p>
                     </div>
                 </div>
                 <button type="button" onclick="showDashboardView()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition">
@@ -514,22 +514,6 @@
                     </div>
                 </button>
 
-                <button id="btn-mod-tires" type="button" onclick="openTiresModal()" class="w-full flex items-center justify-between gap-3 p-4 hover:bg-slate-800/80 active:bg-slate-800 transition text-left group">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center shrink-0">
-                            <i data-lucide="disc-3" class="w-5 h-5"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition">Banden- & Velgenbeheer</p>
-                            <p class="text-xs text-slate-400 mt-0.5">Zomer-/winterset, DOT-code & profieldiepte per wiel</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <span id="badge-tires" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-300">Zomer</span>
-                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition"></i>
-                    </div>
-                </button>
-
                 <button id="btn-mod-specs" type="button" onclick="openSpecsModal()" class="w-full flex items-center justify-between gap-3 p-4 hover:bg-slate-800/80 active:bg-slate-800 transition text-left group">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 flex items-center justify-center shrink-0">
@@ -548,32 +532,48 @@
             </div>
         </div>
 
-        <!-- Groep 2: Verbruik & Financiën -->
+        <!-- Groep 2: Wagen & Upgrades -->
         <div class="space-y-2">
             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider px-1 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Verbruik & Financiën
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                Wagen & Upgrades
             </h3>
             <div class="glass-card rounded-2xl border shadow-md overflow-hidden divide-y divide-slate-700/60">
-                <button type="button" onclick="openFuelModal()" class="w-full flex items-center justify-between gap-3 p-4 hover:bg-slate-800/80 active:bg-slate-800 transition text-left group">
+                <button type="button" onclick="openModsModal()" class="w-full flex items-center justify-between gap-3 p-4 hover:bg-slate-800/80 active:bg-slate-800 transition text-left group">
                     <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-300 flex items-center justify-center shrink-0">
-                            <i data-lucide="fuel" class="w-5 h-5"></i>
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="sliders" class="w-5 h-5"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition">Verbruikstracker</p>
-                            <p class="text-xs text-slate-400 mt-0.5">Tankbeurten, gemiddeld L/100km & trendgrafiek</p>
+                            <p class="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition">Mod List</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Gemonteerde upgrades, coderingen & aanpassingen</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
-                        <span id="badge-fuel" class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-xs font-bold text-blue-300">-</span>
+                        <span id="badge-mods" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold text-indigo-300">0</span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition"></i>
                     </div>
                 </button>
 
-                <button id="btn-mod-fixed" type="button" onclick="openFixedCostsModal()" class="w-full flex items-center justify-between gap-3 p-4 hover:bg-slate-800/80 active:bg-slate-800 transition text-left group">
+                <button type="button" onclick="showModal('options-modal')" class="w-full flex items-center justify-between gap-3 p-4 hover:bg-slate-800/80 active:bg-slate-800 transition text-left group">
                     <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center justify-center shrink-0">
+                        <div class="w-11 h-11 rounded-xl bg-slate-700/70 border border-slate-600/80 text-slate-200 flex items-center justify-center shrink-0">
+                            <i data-lucide="list-checks" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition">Fabrieksoptielijst</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Alle originele BMW S-codes af fabriek (F10 530i)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700/80 text-xs font-bold text-slate-200">OEM</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Groep 3: Snelle Dossier-acties -->
                             <i data-lucide="wallet" class="w-5 h-5"></i>
                         </div>
                         <div class="min-w-0">
@@ -635,7 +635,7 @@
                         </div>
                         <div class="min-w-0">
                             <p class="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition">Fabrieksoptielijst</p>
-                            <p class="text-xs text-slate-400 mt-0.5">Alle originele BMW S-codes af fabriek (VIN DP49576)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Alle originele BMW S-codes af fabriek (F10 530i)</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
@@ -684,7 +684,7 @@
 
     <!-- Footer -->
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-6 text-center text-xs text-slate-400 no-print">
-        Al je gegevens, foto's & facturen worden automatisch veilig bewaard. Gebruik <strong>Instellingen</strong> voor back-ups, opslagstatus & Verkoopdossier PDF.
+        Al je gegevens & facturen worden automatisch veilig bewaard. Gebruik <strong>Instellingen</strong> voor back-ups, opslagstatus & Verkoopdossier PDF.
     </footer>
 
     <!-- Mobile Bottom Navigation Bar (alleen zichtbaar op smartphone/klein scherm, verborgen op PC) -->
@@ -695,9 +695,9 @@
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 <span class="text-[11px] font-semibold">Overzicht</span>
             </button>
-            <button type="button" onclick="openFuelModal()" class="flex flex-col items-center justify-center gap-1 py-1.5 text-slate-200 hover:text-white active:scale-95 transition">
-                <i data-lucide="fuel" class="w-5 h-5"></i>
-                <span class="text-[11px] font-medium">Verbruik</span>
+            <button type="button" onclick="openPlanningModal()" class="flex flex-col items-center justify-center gap-1 py-1.5 text-slate-200 hover:text-white active:scale-95 transition">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                <span class="text-[11px] font-medium">Planning</span>
             </button>
             <div class="flex items-center justify-center -mt-5">
                 <button type="button" onclick="openAddModal()" class="w-14 h-14 rounded-2xl bg-bmw-blue hover:bg-bmw-dark text-white shadow-lg shadow-bmw-blue/40 border-2 border-slate-950 active:scale-95 transition flex items-center justify-center" title="Nieuw onderhoud toevoegen">
@@ -750,25 +750,13 @@
                             <span class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-300 flex items-center justify-center shrink-0"><i data-lucide="activity" class="w-4 h-4"></i></span>
                             <span>OBD Log</span>
                         </button>
-                        <button id="mob-mod-tires" type="button" onclick="closeModal('mobile-menu-modal'); openTiresModal()" class="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-left text-[13px] font-semibold text-white leading-tight active:scale-95 transition">
-                            <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0"><i data-lucide="disc-3" class="w-4 h-4"></i></span>
-                            <span>Banden</span>
-                        </button>
-                        <button id="mob-mod-fixed" type="button" onclick="closeModal('mobile-menu-modal'); openFixedCostsModal()" class="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-left text-[13px] font-semibold text-white leading-tight active:scale-95 transition">
-                            <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="wallet" class="w-4 h-4"></i></span>
-                            <span>Vaste Kosten</span>
-                        </button>
                         <button type="button" onclick="closeModal('mobile-menu-modal'); openModsModal()" class="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-left text-[13px] font-semibold text-white leading-tight active:scale-95 transition">
                             <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0"><i data-lucide="sliders" class="w-4 h-4"></i></span>
                             <span>Mod List</span>
                         </button>
-                        <button type="button" onclick="closeModal('mobile-menu-modal'); openPhotosModal()" class="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-left text-[13px] font-semibold text-white leading-tight active:scale-95 transition">
-                            <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-300 flex items-center justify-center shrink-0"><i data-lucide="images" class="w-4 h-4"></i></span>
-                            <span>Foto's</span>
-                        </button>
-                        <button type="button" onclick="closeModal('mobile-menu-modal'); showModal('options-modal')" class="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-left text-[13px] font-semibold text-white leading-tight active:scale-95 transition">
+                        <button type="button" onclick="closeModal('mobile-menu-modal'); showModal('options-modal')" class="col-span-2 flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-left text-[13px] font-semibold text-white leading-tight active:scale-95 transition">
                             <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-300 flex items-center justify-center shrink-0"><i data-lucide="list-checks" class="w-4 h-4"></i></span>
-                            <span>Optielijst</span>
+                            <span>Fabrieksoptielijst</span>
                         </button>
                     </div>
                 </div>
@@ -889,8 +877,8 @@
                         <p class="text-sm font-bold text-white mt-0.5">10-04-2012</p>
                     </div>
                     <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/70 shadow-sm">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">VIN (laatste 7)</p>
-                        <p class="text-sm font-bold font-mono text-white mt-0.5">DP49576</p>
+                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Transmissie</p>
+                        <p class="text-sm font-bold text-white mt-0.5">6-bak Handgesch.</p>
                     </div>
                     <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/70 shadow-sm">
                         <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Vermogen</p>
@@ -1107,63 +1095,6 @@
         </div>
     </div>
 
-    <!-- Modal: Foto's Galerij -->
-    <div id="photos-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeModal('photos-modal')">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between p-5 bg-slate-950 border-b border-slate-800 text-white shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-bmw-blue/20 border border-bmw-blue/40 text-blue-300 flex items-center justify-center">
-                        <i data-lucide="images" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold leading-tight">Foto's</h3>
-                        <p class="text-xs text-slate-400">Jouw BMW F10 530i galerij</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('photos-modal')" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="h-1 w-full m-stripe shrink-0"></div>
-
-            <div class="p-5 overflow-y-auto space-y-5 bg-slate-900/95 flex-1">
-                <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70 space-y-3">
-                    <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="upload" class="w-4 h-4 text-blue-400"></i>
-                        Foto toevoegen
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Bijschrift / Titel</label>
-                            <input type="text" id="photo-caption" placeholder="bv. Vooraanzicht na poetsbeurt" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Upload vanaf toestel</label>
-                            <input type="file" id="photo-file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-bmw-blue file:text-white hover:file:bg-bmw-dark cursor-pointer">
-                        </div>
-                    </div>
-                    <p class="text-[11px] text-slate-500">Foto's worden gecomprimeerd en opgeslagen in <strong>IndexedDB</strong> (honderden MB ruimte beschikbaar — bekijk je opslagmeter in Instellingen).</p>
-                </div>
-
-                <div id="photos-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    <!-- Injected via JS -->
-                </div>
-
-                <div id="photos-empty" class="hidden text-center py-12 bg-slate-800/40 rounded-2xl border border-dashed border-slate-700">
-                    <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="camera" class="w-6 h-6"></i>
-                    </div>
-                    <p class="text-sm font-bold text-white">Nog geen foto's toegevoegd</p>
-                    <p class="text-xs text-slate-400 mt-1">Upload hierboven een foto van je BMW F10 530i.</p>
-                </div>
-            </div>
-
-            <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end shrink-0">
-                <button onclick="closeModal('photos-modal')" class="px-5 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-sm font-semibold transition">Sluiten</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal: N53B30 Checklist -->
     <div id="n53-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeModal('n53-modal')">
         <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -1220,120 +1151,6 @@
 
             <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end shrink-0">
                 <button onclick="closeModal('n53-modal')" class="px-5 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-sm font-semibold transition">Sluiten</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Verbruikstracker -->
-    <div id="fuel-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeModal('fuel-modal')">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between p-5 bg-slate-950 border-b border-slate-800 text-white shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-bmw-blue/20 border border-bmw-blue/40 text-blue-300 flex items-center justify-center">
-                        <i data-lucide="fuel" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold leading-tight">Verbruikstracker</h3>
-                        <p class="text-xs text-slate-400">Houd tankbeurten, verbruik (L/100km) en brandstofkosten bij</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('fuel-modal')" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="h-1 w-full m-stripe shrink-0"></div>
-
-            <div class="p-5 overflow-y-auto space-y-5 bg-slate-900/95 flex-1">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gem. Verbruik</p>
-                        <p id="fuel-stat-avg" class="text-lg font-bold text-blue-400 mt-0.5">- L/100km</p>
-                    </div>
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Kosten / 100 km</p>
-                        <p id="fuel-stat-cost100" class="text-lg font-bold text-white mt-0.5">-</p>
-                    </div>
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gem. Literprijs</p>
-                        <p id="fuel-stat-price" class="text-lg font-bold text-amber-300 mt-0.5">-</p>
-                    </div>
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Totaal Getankt</p>
-                        <p id="fuel-stat-total" class="text-lg font-bold text-emerald-400 mt-0.5">€ 0,00</p>
-                        <p id="fuel-stat-liters" class="text-[11px] text-slate-500">0 L totaal</p>
-                    </div>
-                </div>
-
-                <div id="fuel-chart-card" class="hidden bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                            <i data-lucide="trending-up" class="w-4 h-4 text-blue-400"></i>
-                            Verbruikstrend (laatste tankbeurten)
-                        </h4>
-                        <span class="text-[11px] text-slate-400">L / 100 km</span>
-                    </div>
-                    <div id="fuel-chart-bars" class="h-32 flex items-end gap-2 pt-4">
-                        <!-- Bars injected via JS -->
-                    </div>
-                </div>
-
-                <form id="fuel-form" onsubmit="saveFuelLog(event)" class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70 space-y-3">
-                    <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4 text-blue-400"></i>
-                        Tankbeurt registreren
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Datum *</label>
-                            <input type="date" id="fuel-date" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Kilometerstand *</label>
-                            <input type="number" id="fuel-km" required min="0" placeholder="bv. 185150" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Gereden km (trip) <span class="text-slate-500 font-normal">optioneel</span></label>
-                            <input type="number" id="fuel-trip" min="1" placeholder="Auto of bv. 640" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Aantal liters (L) *</label>
-                            <input type="number" step="0.01" id="fuel-liters" required min="0.1" placeholder="bv. 58.40" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Totaalbedrag (€) *</label>
-                            <input type="number" step="0.01" id="fuel-cost" required min="0.1" placeholder="bv. 108.50" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Brandstof</label>
-                            <select id="fuel-type" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50 cursor-pointer">
-                                <option value="Super 98 (E5)">Super 98 (E5) — Aanbevolen N53</option>
-                                <option value="Euro 95 (E10)">Euro 95 (E10)</option>
-                                <option value="Octaan 100/102">Octaan 100 / 102</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <p class="text-[11px] text-slate-500">Tip: Laat "Gereden km" leeg om automatisch te rekenen vanaf je vorige tankbeurt (of vul bij de 1ste keer je dagteller in).</p>
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
-                            <i data-lucide="plus" class="w-4 h-4"></i> Toevoegen
-                        </button>
-                    </div>
-                </form>
-
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between text-xs text-slate-400">
-                        <span id="fuel-count" class="font-medium">0 tankbeurten</span>
-                    </div>
-                    <div id="fuel-container" class="space-y-2.5">
-                        <!-- Injected via JS -->
-                    </div>
-                </div>
-            </div>
-
-            <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end shrink-0">
-                <button onclick="closeModal('fuel-modal')" class="px-5 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-sm font-semibold transition">Sluiten</button>
             </div>
         </div>
     </div>
@@ -1509,126 +1326,6 @@
 
             <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end shrink-0">
                 <button onclick="closeModal('obd-modal')" class="px-5 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-sm font-semibold transition">Sluiten</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Banden- & Velgenbeheer -->
-    <div id="tires-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeModal('tires-modal')">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between p-5 bg-slate-950 border-b border-slate-800 text-white shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-bmw-blue/20 border border-bmw-blue/40 text-blue-300 flex items-center justify-center">
-                        <i data-lucide="disc-3" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold leading-tight">Banden- & Velgenbeheer</h3>
-                        <p class="text-xs text-slate-400">Zomer- en winterset, profieldiepte per wiel & wisselhistoriek</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('tires-modal')" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="h-1 w-full m-stripe shrink-0"></div>
-
-            <div class="p-5 overflow-y-auto space-y-5 bg-slate-900/95 flex-1">
-                <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Momenteel gemonteerd</p>
-                        <p id="tires-active-label" class="text-base font-bold text-white mt-0.5">Zomerset</p>
-                    </div>
-                    <button type="button" onclick="swapTireSet()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-xs sm:text-sm font-semibold transition shadow-sm">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>Wissel naar andere set (met huidige KM)</span>
-                    </button>
-                </div>
-
-                <div id="tires-sets-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Injected via JS -->
-                </div>
-            </div>
-
-            <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end shrink-0">
-                <button onclick="closeModal('tires-modal')" class="px-5 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-sm font-semibold transition">Sluiten</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Vaste Kosten -->
-    <div id="fixed-costs-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeModal('fixed-costs-modal')">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between p-5 bg-slate-950 border-b border-slate-800 text-white shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-bmw-blue/20 border border-bmw-blue/40 text-blue-300 flex items-center justify-center">
-                        <i data-lucide="wallet" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold leading-tight">Vaste Kosten</h3>
-                        <p class="text-xs text-slate-400">Verzekering, verkeersbelasting, pechbijstand & stalling</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('fixed-costs-modal')" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="h-1 w-full m-stripe shrink-0"></div>
-
-            <div class="p-5 overflow-y-auto space-y-5 bg-slate-900/95 flex-1">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gemiddeld per maand</p>
-                        <p id="fixed-stat-month" class="text-xl font-bold text-blue-400 mt-0.5">€ 0,00</p>
-                    </div>
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Totaal per jaar</p>
-                        <p id="fixed-stat-year" class="text-xl font-bold text-emerald-400 mt-0.5">€ 0,00</p>
-                    </div>
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Eerstvolgende vervaldag</p>
-                        <p id="fixed-stat-next" class="text-sm font-bold text-white mt-1.5">-</p>
-                    </div>
-                </div>
-
-                <form id="fixed-form" onsubmit="saveFixedCost(event)" class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70 space-y-3">
-                    <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4 text-blue-400"></i>
-                        Vaste kostenpost toevoegen
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                        <select id="fixed-category" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50 cursor-pointer">
-                            <option value="Verzekering">Verzekering</option>
-                            <option value="Verkeersbelasting">Verkeersbelasting</option>
-                            <option value="Pechbijstand">Pechbijstand</option>
-                            <option value="Garage / Parkeren">Garage / Parkeren</option>
-                            <option value="Keuring / Admin">Keuring / Admin</option>
-                            <option value="Overig">Overig</option>
-                        </select>
-                        <input type="text" id="fixed-title" required placeholder="bv. BA + Mini-Omnium" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        <input type="number" step="0.01" min="0" id="fixed-amount" required placeholder="Bedrag (€)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <select id="fixed-freq" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50 cursor-pointer">
-                            <option value="yearly">Per jaar</option>
-                            <option value="monthly">Per maand</option>
-                            <option value="quarterly">Per kwartaal</option>
-                        </select>
-                        <input type="date" id="fixed-due" title="Volgende verval- of betaaldatum" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        <div class="flex justify-end">
-                            <button type="submit" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
-                                <i data-lucide="plus" class="w-4 h-4"></i> Toevoegen
-                            </button>
-                        </div>
-                    </div>
-                </form>
-
-                <div id="fixed-container" class="space-y-2.5">
-                    <!-- Injected via JS -->
-                </div>
-            </div>
-
-            <div class="p-4 border-t border-slate-800 bg-slate-950 flex justify-end shrink-0">
-                <button onclick="closeModal('fixed-costs-modal')" class="px-5 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-sm font-semibold transition">Sluiten</button>
             </div>
         </div>
     </div>
@@ -1871,8 +1568,8 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label for="veh-vin" class="block text-xs font-semibold text-slate-300 mb-1">Chassisnummer / VIN</label>
-                            <input type="text" id="veh-vin" placeholder="bv. DP49576" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono uppercase text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50 focus:border-bmw-blue">
+                            <label for="veh-vin" class="block text-xs font-semibold text-slate-300 mb-1">Chassisnummer / VIN <span class="text-slate-500 font-normal">(optioneel)</span></label>
+                            <input type="text" id="veh-vin" placeholder="Optioneel (blijft lokaal op toestel)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono uppercase text-sm focus:outline-none focus:ring-2 focus:ring-bmw-blue/50 focus:border-bmw-blue">
                         </div>
                         <div>
                             <label for="veh-apk" class="block text-xs font-semibold text-slate-300 mb-1">Vervaldatum Keuring / APK</label>
@@ -1984,9 +1681,9 @@
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center">
                         <div class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-700/50">
-                            <p class="text-[10px] text-slate-400 uppercase font-semibold">Foto's & Facturen</p>
+                            <p class="text-[10px] text-slate-400 uppercase font-semibold">Factuurfoto's</p>
                             <p id="storage-media-size" class="text-xs font-bold text-white mt-0.5">0,00 MB</p>
-                            <p id="storage-media-count" class="text-[10px] text-slate-500">0 foto's • 0 facturen</p>
+                            <p id="storage-media-count" class="text-[10px] text-slate-500">0 facturen</p>
                         </div>
                         <div class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-700/50">
                             <p class="text-[10px] text-slate-400 uppercase font-semibold">Boekje Data</p>
@@ -2079,19 +1776,13 @@
                             <span id="plan-count-wants" class="text-[11px] font-bold text-indigo-200">0 items</span>
                         </div>
                         <p id="plan-budget-wants" class="text-xl font-bold text-white mt-0.5">€ 0,00</p>
-                    </div>
-                    <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/70">
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Totaal Gepland Budget</p>
-                        <p id="plan-budget-total" class="text-xl font-bold text-emerald-400 mt-0.5">€ 0,00</p>
-                    </div>
-                </div>
-
-                <!-- Form: Item toevoegen -->
-                <form id="planning-form" onsubmit="savePlanItem(event)" class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70 space-y-3">
+                <!-- Form: Item toevoegen / bewerken -->
+                <form id="planning-form" onsubmit="savePlanItem(event)" class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70 space-y-3 transition-colors">
+                    <input type="hidden" id="plan-edit-id" value="">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <h4 id="plan-form-title" class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
                             <i data-lucide="plus-circle" class="w-4 h-4 text-blue-400"></i>
-                            Nieuw punt op de planning zetten
+                            <span>Nieuw punt op de planning zetten</span>
                         </h4>
                         <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-700">
                             <button type="button" id="plan-type-need" onclick="setPlanType('need')" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">
@@ -2115,9 +1806,15 @@
                     </div>
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                         <input type="text" id="plan-notes" placeholder="Notitie, gewenste leverancier, onderdeelnummer of streefdatum..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bmw-blue/50">
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-1.5 shrink-0">
-                            <i data-lucide="plus" class="w-4 h-4"></i> Toevoegen
-                        </button>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="plan-cancel-btn" onclick="cancelPlanEdit()" class="hidden px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs sm:text-sm font-semibold transition">
+                                Annuleren
+                            </button>
+                            <button type="submit" id="plan-submit-btn" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-bmw-blue hover:bg-bmw-dark text-white text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-1.5 shrink-0">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span id="plan-submit-label">Toevoegen</span>
+                            </button>
+                        </div>
                     </div>
                 </form>
 
@@ -2366,11 +2063,8 @@
         // Application state
         let records = [];
         let mods = [];
-        let photos = [];
         let n53Checklist = [];
-        let fuelLogs = [];
         let obdLogs = [];
-        let fixedCosts = [];
         let planningItems = [];
         let specsNote = '';
         let snapshots = [];
@@ -2386,35 +2080,7 @@
         let moduleConfig = {
             receipts: true,
             specs: true,
-            obd: true,
-            tires: true,
-            fixedCosts: true
-        };
-
-        let tires = {
-            active: 'summer',
-            summer: {
-                wheel: 'BMW M Double Spoke 350 (18")',
-                brand: 'Michelin Pilot Sport 5',
-                sizeFront: '245/45 R18',
-                sizeRear: '275/40 R18',
-                dot: '1224',
-                swappedDate: '2026-04-01',
-                swappedKm: 184500,
-                storage: 'Gemonteerd',
-                tread: { fl: 6.5, fr: 6.5, rl: 6.0, rr: 6.0 }
-            },
-            winter: {
-                wheel: 'BMW 17"/18" Wintervelgen',
-                brand: 'Continental WinterContact',
-                sizeFront: '245/45 R18',
-                sizeRear: '245/45 R18',
-                dot: '4123',
-                swappedDate: '2025-11-10',
-                swappedKm: 179000,
-                storage: 'Garage thuis',
-                tread: { fl: 7.0, fr: 7.0, rl: 6.8, rr: 6.8 }
-            }
+            obd: true
         };
 
         let vehicle = {
@@ -2424,7 +2090,7 @@
             hp: 272,
             color: 'Spacegrau (A52)',
             engine: '3.0L 6-cilinder (N53B30)',
-            vin: 'DP49576',
+            vin: '',
             apk: '2027-08-15',
             currentKm: 184500
         };
@@ -2678,13 +2344,9 @@
                 vehicle,
                 records,
                 mods,
-                photos,
                 n53Checklist,
-                fuelLogs,
                 specsNote,
                 obdLogs,
-                tires,
-                fixedCosts,
                 planningItems,
                 moduleConfig,
                 snapshots
@@ -2797,14 +2459,8 @@
                 if (Array.isArray(data.mods)) {
                     mods = data.mods;
                 }
-                if (Array.isArray(data.photos)) {
-                    photos = data.photos;
-                }
                 if (Array.isArray(data.n53Checklist)) {
                     n53Checklist = data.n53Checklist;
-                }
-                if (Array.isArray(data.fuelLogs)) {
-                    fuelLogs = data.fuelLogs;
                 }
                 if (typeof data.specsNote === 'string') {
                     specsNote = data.specsNote;
@@ -2815,16 +2471,6 @@
                 }
                 if (Array.isArray(data.obdLogs)) {
                     obdLogs = data.obdLogs;
-                }
-                if (data.tires) {
-                    tires = {
-                        active: data.tires.active || 'summer',
-                        summer: { ...tires.summer, ...(data.tires.summer || {}), tread: { ...tires.summer.tread, ...(data.tires.summer?.tread || {}) } },
-                        winter: { ...tires.winter, ...(data.tires.winter || {}), tread: { ...tires.winter.tread, ...(data.tires.winter?.tread || {}) } }
-                    };
-                }
-                if (Array.isArray(data.fixedCosts)) {
-                    fixedCosts = data.fixedCosts;
                 }
                 if (Array.isArray(data.planningItems)) {
                     planningItems = data.planningItems;
@@ -2846,12 +2492,8 @@
             renderVehicle();
             renderRecords();
             renderMods();
-            renderPhotos();
             renderN53Checklist();
-            renderFuelLogs();
             renderObdLogs();
-            renderTires();
-            renderFixedCosts();
             renderPlanning();
             lucide.createIcons();
         }
@@ -2861,16 +2503,16 @@
             const serialized = JSON.stringify(getSerializableState());
             const textBytes = serialized.length * 2;
 
-            // Bereken media grootte uit cache
+            // Bereken media grootte uit cache (facturen)
             let mediaBytes = 0;
-            let photoCount = 0;
             let receiptCount = 0;
             Object.entries(mediaCache).forEach(([k, val]) => {
-                if (typeof val === 'string') {
-                    mediaBytes += Math.round(val.length * 0.75);
+                if (k.startsWith('receipt_')) {
+                    receiptCount++;
+                    if (typeof val === 'string') {
+                        mediaBytes += Math.round(val.length * 0.75);
+                    }
                 }
-                if (k.startsWith('photo_')) photoCount++;
-                if (k.startsWith('receipt_')) receiptCount++;
             });
 
             const mediaMB = mediaBytes / (1024 * 1024);
@@ -2884,7 +2526,7 @@
             const elBadge = document.getElementById('storage-badge');
 
             if (elMediaSize) elMediaSize.textContent = `${mediaMB.toFixed(2).replace('.', ',')} MB`;
-            if (elMediaCount) elMediaCount.textContent = `${photoCount} foto's • ${receiptCount} facturen`;
+            if (elMediaCount) elMediaCount.textContent = `${receiptCount} ${receiptCount === 1 ? 'factuur' : 'facturen'}`;
             if (elTextSize) elTextSize.textContent = `${textKB.toFixed(1).replace('.', ',')} KB`;
 
             let quotaBytes = 250 * 1024 * 1024;
@@ -2958,7 +2600,6 @@
                         if (remoteMedia && Object.keys(remoteMedia).length > 0) {
                             Object.assign(mediaCache, remoteMedia);
                             if (!isInitial) {
-                                renderPhotos();
                                 renderRecords();
                             }
                         }
@@ -3198,7 +2839,10 @@
             setText('display-hp', `${vehicle.hp || 272} pk`);
             setText('display-color', vehicle.color || '-');
             setText('display-engine', vehicle.engine || '3.0L 6-cilinder (N53B30)');
-            setText('display-vin', vehicle.vin || '-');
+            const vinVal = (vehicle.vin || '').trim();
+            setText('display-vin', vinVal);
+            const vinWrap = document.getElementById('display-vin-wrap');
+            if (vinWrap) vinWrap.classList.toggle('hidden', !vinVal);
             setText('stat-km', `${formatKm(vehicle.currentKm)} km`);
             updateReminders();
         }
@@ -3651,247 +3295,14 @@
         }
 
         // ==========================================
-        // Foto's Galerij & Lightbox (IndexedDB)
+        // Lightbox (Factuurfoto's bekijken)
         // ==========================================
-        function openPhotosModal() {
-            renderPhotos();
-            showModal('photos-modal');
-        }
-
-        function handlePhotoUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const captionInput = document.getElementById('photo-caption');
-            const caption = (captionInput?.value || '').trim() || 'BMW F10 530i';
-
-            compressImage(file, 1200, 0.72, async function(dataUrl) {
-                const id = Date.now().toString();
-                await idbPut(`photo_${id}`, dataUrl);
-                photos.unshift({
-                    id,
-                    caption,
-                    date: new Date().toISOString().split('T')[0],
-                    storedInIdb: true
-                });
-                persistState();
-                if (captionInput) captionInput.value = '';
-                e.target.value = '';
-                renderPhotos();
-                updateStorageMeter();
-                showToast('Foto toegevoegd aan galerij!');
-            });
-        }
-
-        async function deletePhoto(id) {
-            await idbDelete(`photo_${id}`);
-            photos = photos.filter(p => p.id !== id);
-            persistState();
-            renderPhotos();
-            updateStorageMeter();
-            showToast('Foto verwijderd');
-        }
-
-        function openPhotoLightbox(photoId) {
-            const ph = photos.find(p => p.id === photoId);
-            const src = mediaCache[`photo_${photoId}`] || (ph && ph.dataUrl);
-            if (!src) return;
-            openLightbox(src, ph ? ph.caption : 'BMW F10 530i');
-        }
-
         function openLightbox(src, caption) {
             const img = document.getElementById('lightbox-img');
             const cap = document.getElementById('lightbox-caption');
             if (img) img.src = src;
             if (cap) cap.textContent = caption || '';
             showModal('lightbox-modal');
-        }
-
-        function renderPhotos() {
-            const badge = document.getElementById('badge-photos');
-            if (badge) badge.textContent = photos.length;
-
-            const container = document.getElementById('photos-container');
-            const emptyEl = document.getElementById('photos-empty');
-            if (!container || !emptyEl) return;
-
-            if (photos.length === 0) {
-                container.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                lucide.createIcons();
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            container.innerHTML = photos.map(p => {
-                const src = mediaCache[`photo_${p.id}`] || p.dataUrl || '';
-                return `
-                    <div class="bg-slate-800/80 rounded-2xl border border-slate-700/70 overflow-hidden group flex flex-col">
-                        <div class="aspect-video bg-slate-950 overflow-hidden relative cursor-pointer" onclick="openPhotoLightbox('${p.id}')">
-                            ${src
-                                ? `<img src="${src}" alt="${escapeHtml(p.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`
-                                : `<div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">Geen afbeelding</div>`
-                            }
-                        </div>
-                        <div class="p-3 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <p class="text-xs font-bold text-white truncate">${escapeHtml(p.caption)}</p>
-                                <p class="text-[10px] text-slate-400">${formatDate(p.date)}</p>
-                            </div>
-                            <button type="button" onclick="deletePhoto('${p.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="Verwijderen">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // ==========================================
-        // Verbruikstracker Logic
-        // ==========================================
-        function openFuelModal() {
-            const dateInput = document.getElementById('fuel-date');
-            if (dateInput && !dateInput.value) {
-                dateInput.value = new Date().toISOString().split('T')[0];
-            }
-            const kmInput = document.getElementById('fuel-km');
-            if (kmInput && !kmInput.value && vehicle.currentKm) {
-                kmInput.placeholder = `bv. ${vehicle.currentKm}`;
-            }
-            renderFuelLogs();
-            showModal('fuel-modal');
-        }
-
-        function saveFuelLog(e) {
-            e.preventDefault();
-            const entry = {
-                id: Date.now().toString(),
-                date: document.getElementById('fuel-date').value,
-                km: Number(document.getElementById('fuel-km').value) || 0,
-                trip: Number(document.getElementById('fuel-trip').value) || 0,
-                liters: Number(document.getElementById('fuel-liters').value) || 0,
-                cost: Number(document.getElementById('fuel-cost').value) || 0,
-                type: document.getElementById('fuel-type').value
-            };
-            fuelLogs.push(entry);
-            fuelLogs.sort((a, b) => (a.km || 0) - (b.km || 0));
-            persistState();
-            document.getElementById('fuel-form').reset();
-            document.getElementById('fuel-date').value = new Date().toISOString().split('T')[0];
-            renderFuelLogs();
-            showToast('Tankbeurt geregistreerd!');
-        }
-
-        function deleteFuelLog(id) {
-            fuelLogs = fuelLogs.filter(f => f.id !== id);
-            persistState();
-            renderFuelLogs();
-            showToast('Tankbeurt verwijderd');
-        }
-
-        function renderFuelLogs() {
-            const sortedAsc = [...fuelLogs].sort((a, b) => (a.km || 0) - (b.km || 0));
-            const enriched = sortedAsc.map((log, idx) => {
-                let distance = Number(log.trip) || 0;
-                if (!distance && idx > 0) {
-                    const diff = (Number(log.km) || 0) - (Number(sortedAsc[idx - 1].km) || 0);
-                    if (diff > 0 && diff < 2500) distance = diff;
-                }
-                const l100 = distance > 0 && log.liters > 0 ? (log.liters / distance) * 100 : null;
-                const pricePerLiter = log.liters > 0 ? log.cost / log.liters : 0;
-                return { ...log, distance, l100, pricePerLiter };
-            });
-
-            const totalCost = enriched.reduce((s, l) => s + (Number(l.cost) || 0), 0);
-            const totalLiters = enriched.reduce((s, l) => s + (Number(l.liters) || 0), 0);
-            const validConsumption = enriched.filter(l => l.l100 !== null);
-            const totalDist = validConsumption.reduce((s, l) => s + l.distance, 0);
-            const distLiters = validConsumption.reduce((s, l) => s + l.liters, 0);
-            const distCost = validConsumption.reduce((s, l) => s + l.cost, 0);
-
-            const avgL100 = totalDist > 0 ? (distLiters / totalDist) * 100 : null;
-            const avgCost100 = totalDist > 0 ? (distCost / totalDist) * 100 : null;
-            const avgPrice = totalLiters > 0 ? totalCost / totalLiters : null;
-
-            const badge = document.getElementById('badge-fuel');
-            if (badge) badge.textContent = avgL100 ? `${avgL100.toFixed(1).replace('.', ',')}L` : '-';
-
-            const elAvg = document.getElementById('fuel-stat-avg');
-            const elCost100 = document.getElementById('fuel-stat-cost100');
-            const elPrice = document.getElementById('fuel-stat-price');
-            const elTotal = document.getElementById('fuel-stat-total');
-            const elLiters = document.getElementById('fuel-stat-liters');
-            const elCount = document.getElementById('fuel-count');
-
-            if (elAvg) elAvg.textContent = avgL100 ? `${avgL100.toFixed(2).replace('.', ',')} L/100km` : '- L/100km';
-            if (elCost100) elCost100.textContent = avgCost100 ? formatEuro(avgCost100) : '-';
-            if (elPrice) elPrice.textContent = avgPrice ? `€ ${avgPrice.toFixed(3).replace('.', ',')}/L` : '-';
-            if (elTotal) elTotal.textContent = formatEuro(totalCost);
-            if (elLiters) elLiters.textContent = `${totalLiters.toFixed(1).replace('.', ',')} L totaal`;
-            if (elCount) elCount.textContent = `${enriched.length} ${enriched.length === 1 ? 'tankbeurt' : 'tankbeurten'}`;
-
-            // Trend Chart
-            const chartCard = document.getElementById('fuel-chart-card');
-            const chartBars = document.getElementById('fuel-chart-bars');
-            if (chartCard && chartBars) {
-                const lastItems = validConsumption.slice(-10);
-                if (lastItems.length >= 2) {
-                    chartCard.classList.remove('hidden');
-                    const maxVal = Math.max(...lastItems.map(i => i.l100), 12);
-                    chartBars.innerHTML = lastItems.map(i => {
-                        const hPct = Math.max(15, Math.round((i.l100 / maxVal) * 100));
-                        const barColor = i.l100 <= 9.5 ? 'bg-emerald-500' : (i.l100 <= 11.5 ? 'bg-blue-500' : 'bg-amber-500');
-                        return `
-                            <div class="flex-1 flex flex-col items-center justify-end gap-1 h-full min-w-0">
-                                <span class="text-[10px] font-bold text-slate-300">${i.l100.toFixed(1)}</span>
-                                <div class="w-full max-w-[36px] ${barColor} rounded-t-lg transition-all duration-500" style="height:${hPct}%"></div>
-                                <span class="text-[9px] text-slate-500 truncate w-full text-center">${formatDate(i.date).slice(0, 5)}</span>
-                            </div>
-                        `;
-                    }).join('');
-                } else {
-                    chartCard.classList.add('hidden');
-                }
-            }
-
-            // List (newest first)
-            const container = document.getElementById('fuel-container');
-            if (!container) return;
-            if (enriched.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 bg-slate-800/40 rounded-2xl border border-dashed border-slate-700 text-slate-400 text-xs">Nog geen tankbeurten geregistreerd.</div>`;
-                return;
-            }
-
-            container.innerHTML = [...enriched].reverse().map(f => `
-                <div class="bg-slate-800/70 rounded-xl p-3.5 border border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
-                    <div class="space-y-0.5">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs font-bold text-white">${formatDate(f.date)}</span>
-                            <span class="text-xs text-slate-400">${formatKm(f.km)} km</span>
-                            <span class="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[10px] font-semibold">${escapeHtml(f.type)}</span>
-                        </div>
-                        <p class="text-xs text-slate-400">
-                            ${f.liters.toFixed(2).replace('.', ',')} L • € ${f.pricePerLiter.toFixed(3).replace('.', ',')}/L
-                            ${f.distance ? ` • Trip: ${formatKm(f.distance)} km` : ''}
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-emerald-400">${formatEuro(f.cost)}</p>
-                            <p class="text-xs font-semibold ${f.l100 ? 'text-blue-300' : 'text-slate-500'}">
-                                ${f.l100 ? `${f.l100.toFixed(2).replace('.', ',')} L/100km` : 'Eerste registratie'}
-                            </p>
-                        </div>
-                        <button type="button" onclick="deleteFuelLog('${f.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Verwijderen">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            lucide.createIcons();
         }
 
         // ==========================================
@@ -4281,6 +3692,7 @@
         // Planning & Wishlist (Needs/Must vs Wants/Mods)
         // ==========================================
         function openPlanningModal() {
+            cancelPlanEdit();
             renderPlanning();
             showModal('planning-modal');
         }
@@ -4303,26 +3715,109 @@
             }
         }
 
+        function editPlanItem(id) {
+            const item = planningItems.find(p => p.id === id);
+            if (!item) return;
+
+            const editIdEl = document.getElementById('plan-edit-id');
+            const formEl = document.getElementById('planning-form');
+            const formTitle = document.getElementById('plan-form-title');
+            const cancelBtn = document.getElementById('plan-cancel-btn');
+            const submitLabel = document.getElementById('plan-submit-label');
+
+            if (editIdEl) editIdEl.value = item.id;
+            setPlanType(item.type || 'need');
+            document.getElementById('plan-title').value = item.title || '';
+            document.getElementById('plan-cost').value = item.cost > 0 ? item.cost : '';
+            document.getElementById('plan-priority').value = item.priority || 'normaal';
+            document.getElementById('plan-notes').value = item.notes || '';
+
+            if (formEl) {
+                formEl.classList.remove('border-slate-700/70');
+                formEl.classList.add('border-bmw-blue', 'ring-1', 'ring-bmw-blue/40');
+            }
+            if (formTitle) {
+                formTitle.innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-blue-400"></i><span>Punt bewerken</span>`;
+            }
+            if (cancelBtn) cancelBtn.classList.remove('hidden');
+            if (submitLabel) submitLabel.textContent = 'Opslaan';
+
+            lucide.createIcons();
+            if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            document.getElementById('plan-title')?.focus();
+        }
+
+        function cancelPlanEdit() {
+            const editIdEl = document.getElementById('plan-edit-id');
+            const formEl = document.getElementById('planning-form');
+            const formTitle = document.getElementById('plan-form-title');
+            const cancelBtn = document.getElementById('plan-cancel-btn');
+            const submitLabel = document.getElementById('plan-submit-label');
+            const currentType = document.getElementById('plan-type')?.value || 'need';
+
+            if (editIdEl) editIdEl.value = '';
+            if (formEl) {
+                formEl.reset();
+                formEl.classList.add('border-slate-700/70');
+                formEl.classList.remove('border-bmw-blue', 'ring-1', 'ring-bmw-blue/40');
+            }
+            setPlanType(currentType);
+            if (formTitle) {
+                formTitle.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4 text-blue-400"></i><span>Nieuw punt op de planning zetten</span>`;
+            }
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+            if (submitLabel) submitLabel.textContent = 'Toevoegen';
+            lucide.createIcons();
+        }
+
+        function cyclePlanPriority(id) {
+            const item = planningItems.find(p => p.id === id);
+            if (!item) return;
+            const order = ['hoog', 'normaal', 'laag'];
+            const currentIdx = order.indexOf(item.priority || 'normaal');
+            item.priority = order[(currentIdx + 1) % order.length];
+            persistState();
+            renderPlanning();
+            showToast(`Prioriteit aangepast naar ${item.priority}`);
+        }
+
         function savePlanItem(e) {
             e.preventDefault();
+            const editId = document.getElementById('plan-edit-id')?.value || '';
             const type = document.getElementById('plan-type').value || 'need';
-            const entry = {
-                id: Date.now().toString(),
+            const updatedFields = {
                 type,
                 title: document.getElementById('plan-title').value.trim(),
                 cost: Number(document.getElementById('plan-cost').value || 0),
                 priority: document.getElementById('plan-priority').value || 'normaal',
                 notes: document.getElementById('plan-notes').value.trim()
             };
-            planningItems.unshift(entry);
-            persistState();
-            document.getElementById('planning-form').reset();
-            setPlanType(type);
-            renderPlanning();
-            showToast(type === 'need' ? 'Must-do onderhoud toegevoegd!' : 'Upgrade toegevoegd aan Wishlist!');
+
+            if (editId) {
+                planningItems = planningItems.map(p => p.id === editId ? { ...p, ...updatedFields } : p);
+                persistState();
+                cancelPlanEdit();
+                setPlanType(type);
+                renderPlanning();
+                showToast('Item bijgewerkt!');
+            } else {
+                const entry = {
+                    id: Date.now().toString(),
+                    ...updatedFields
+                };
+                planningItems.unshift(entry);
+                persistState();
+                document.getElementById('planning-form').reset();
+                setPlanType(type);
+                renderPlanning();
+                showToast(type === 'need' ? 'Must-do onderhoud toegevoegd!' : 'Upgrade toegevoegd aan Wishlist!');
+            }
         }
 
         function deletePlanItem(id) {
+            if (document.getElementById('plan-edit-id')?.value === id) {
+                cancelPlanEdit();
+            }
             planningItems = planningItems.filter(p => p.id !== id);
             persistState();
             renderPlanning();
@@ -4383,9 +3878,9 @@
             setT('plan-budget-total', formatEuro(needsBudget + wantsBudget));
 
             const prioBadge = {
-                hoog: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-                normaal: 'bg-slate-700/80 text-slate-300 border-slate-600',
-                laag: 'bg-slate-800 text-slate-400 border-slate-700'
+                hoog: 'bg-rose-500/15 text-rose-300 border-rose-500/30 hover:bg-rose-500/25',
+                normaal: 'bg-slate-700/80 text-slate-300 border-slate-600 hover:bg-slate-700',
+                laag: 'bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700/80'
             };
 
             const renderList = (items, containerId, emptyMsg, actionLabel) => {
@@ -4400,15 +3895,23 @@
                         <div class="flex items-start justify-between gap-2">
                             <div class="space-y-1 min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${prioBadge[item.priority] || prioBadge.normaal}">${escapeHtml(item.priority || 'normaal')}</span>
+                                    <button type="button" onclick="cyclePlanPriority('${item.id}')" class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase inline-flex items-center gap-1 cursor-pointer transition ${prioBadge[item.priority] || prioBadge.normaal}" title="Klik om prioriteit te wisselen (Hoog / Normaal / Laag)">
+                                        <span>${escapeHtml(item.priority || 'normaal')}</span>
+                                        <i data-lucide="chevrons-up-down" class="w-3 h-3 opacity-75"></i>
+                                    </button>
                                     ${item.cost > 0 ? `<span class="text-xs font-bold text-emerald-400">~${formatEuro(item.cost)}</span>` : ''}
                                 </div>
                                 <p class="text-sm font-bold text-white">${escapeHtml(item.title)}</p>
                                 ${item.notes ? `<p class="text-xs text-slate-400">${escapeHtml(item.notes)}</p>` : ''}
                             </div>
-                            <button type="button" onclick="deletePlanItem('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="Verwijderen">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="editPlanItem('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-300 hover:bg-blue-500/10 transition" title="Bewerken">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="deletePlanItem('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Verwijderen">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="flex justify-end pt-1">
                             <button type="button" onclick="convertPlanItem('${item.id}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition">
@@ -4477,7 +3980,7 @@
                             </div>
                             <div class="text-right text-xs text-slate-600 shrink-0">
                                 <p class="font-bold text-slate-900">Opgemaakt op ${todayFormatted}</p>
-                                <p class="font-mono mt-0.5">VIN: ${escapeHtml(vehicle.vin)}</p>
+                                ${vehicle.vin ? `<p class="font-mono mt-0.5">VIN: ${escapeHtml(vehicle.vin)}</p>` : ''}
                             </div>
                         </div>
                     </div>
@@ -4552,7 +4055,7 @@
 
                     <!-- Fabrieksoptielijst -->
                     <div class="space-y-2.5">
-                        <h2 class="text-base font-bold text-slate-950 border-b border-slate-300 pb-1">BMW Fabrieksoptielijst (VIN ${escapeHtml(vehicle.vin)})</h2>
+                        <h2 class="text-base font-bold text-slate-950 border-b border-slate-300 pb-1">BMW Fabrieksoptielijst${vehicle.vin ? ` (VIN ${escapeHtml(vehicle.vin)})` : ''}</h2>
                         <div class="grid grid-cols-2 gap-3 text-[11px]">
                             ${optionSections.map(sec => `
                                 <div class="dossier-card border border-slate-200 rounded-lg p-2.5">
@@ -4597,16 +4100,9 @@
                     receipt: mediaCache[`receipt_${r.id}`] || r.receipt || null
                 })),
                 mods,
-                photos: photos.map(p => ({
-                    ...p,
-                    dataUrl: mediaCache[`photo_${p.id}`] || p.dataUrl || null
-                })),
                 n53Checklist,
-                fuelLogs,
                 specsNote,
                 obdLogs,
-                tires,
-                fixedCosts,
                 planningItems,
                 moduleConfig
             };
@@ -4659,42 +4155,14 @@
                     if (Array.isArray(data.mods)) {
                         mods = data.mods;
                     }
-
-                    if (Array.isArray(data.photos)) {
-                        const cleanPhotos = [];
-                        for (const p of data.photos) {
-                            const copy = { ...p };
-                            if (copy.dataUrl) {
-                                await idbPut(`photo_${copy.id}`, copy.dataUrl);
-                                delete copy.dataUrl;
-                                copy.storedInIdb = true;
-                            }
-                            cleanPhotos.push(copy);
-                        }
-                        photos = cleanPhotos;
-                    }
-
                     if (Array.isArray(data.n53Checklist)) {
                         n53Checklist = data.n53Checklist;
-                    }
-                    if (Array.isArray(data.fuelLogs)) {
-                        fuelLogs = data.fuelLogs;
                     }
                     if (typeof data.specsNote === 'string') {
                         specsNote = data.specsNote;
                     }
                     if (Array.isArray(data.obdLogs)) {
                         obdLogs = data.obdLogs;
-                    }
-                    if (data.tires) {
-                        tires = {
-                            active: data.tires.active || 'summer',
-                            summer: { ...tires.summer, ...(data.tires.summer || {}), tread: { ...tires.summer.tread, ...(data.tires.summer?.tread || {}) } },
-                            winter: { ...tires.winter, ...(data.tires.winter || {}), tread: { ...tires.winter.tread, ...(data.tires.winter?.tread || {}) } }
-                        };
-                    }
-                    if (Array.isArray(data.fixedCosts)) {
-                        fixedCosts = data.fixedCosts;
                     }
                     if (Array.isArray(data.planningItems)) {
                         planningItems = data.planningItems;
@@ -4733,10 +4201,6 @@
             toggleEl('mob-mod-specs', moduleConfig.specs, true);
             toggleEl('btn-mod-obd', moduleConfig.obd, true);
             toggleEl('mob-mod-obd', moduleConfig.obd, true);
-            toggleEl('btn-mod-tires', moduleConfig.tires, true);
-            toggleEl('mob-mod-tires', moduleConfig.tires, true);
-            toggleEl('btn-mod-fixed', moduleConfig.fixedCosts, true);
-            toggleEl('mob-mod-fixed', moduleConfig.fixedCosts, true);
         }
 
         function toggleModule(key) {
@@ -4748,7 +4212,7 @@
         }
 
         function rollbackToClassicUI() {
-            moduleConfig = { receipts: false, specs: false, obd: false, tires: false, fixedCosts: false };
+            moduleConfig = { receipts: false, specs: false, obd: false };
             persistState();
             applyModuleVisibility();
             renderRecords();
@@ -4757,7 +4221,7 @@
         }
 
         function enableAllModules() {
-            moduleConfig = { receipts: true, specs: true, obd: true, tires: true, fixedCosts: true };
+            moduleConfig = { receipts: true, specs: true, obd: true };
             persistState();
             applyModuleVisibility();
             renderRecords();
@@ -4776,11 +4240,8 @@
                     records,
                     mods,
                     n53Checklist,
-                    fuelLogs,
                     specsNote,
                     obdLogs,
-                    tires,
-                    fixedCosts,
                     planningItems
                 }
             };
@@ -4805,11 +4266,8 @@
             if (st.records) records = st.records;
             if (st.mods) mods = st.mods;
             if (st.n53Checklist) n53Checklist = st.n53Checklist;
-            if (st.fuelLogs) fuelLogs = st.fuelLogs;
             if (typeof st.specsNote === 'string') specsNote = st.specsNote;
             if (st.obdLogs) obdLogs = st.obdLogs;
-            if (st.tires) tires = st.tires;
-            if (st.fixedCosts) fixedCosts = st.fixedCosts;
             if (st.planningItems) planningItems = st.planningItems;
 
             persistState();
@@ -4830,9 +4288,7 @@
                 const items = [
                     { key: 'receipts', label: 'Factuurfoto\'s bij beurten' },
                     { key: 'specs', label: 'Technische Spiekbrief (6MT)' },
-                    { key: 'obd', label: 'OBD / ISTA Foutcodelogboek' },
-                    { key: 'tires', label: 'Banden- & Velgenbeheer' },
-                    { key: 'fixedCosts', label: 'Vaste Kosten' }
+                    { key: 'obd', label: 'OBD / ISTA Foutcodelogboek' }
                 ];
                 togglesEl.innerHTML = items.map(it => {
                     const on = !!moduleConfig[it.key];
